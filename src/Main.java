@@ -1,53 +1,111 @@
 
-public class Event {
-    private String name;
-    private String date;
-    private String location;
-    private int capacity;
+public class Main {
+    public static void main(String[] args) {
 
-    public Event(String name, String date, String location, int capacity) {
-        this.name = name;
-        this.date = date;
-        this.location = location;
-        this.capacity = capacity;
-    }
+        // Creating events
+        Event event1 = new Event(
+                "IT Conference",
+                "25.12.2026",
+                "Astana",
+                150
+        );
 
-    public String getName() {
-        return name;
-    }
+        Event event2 = new Event(
+                "Music Festival",
+                "28.12.2026",
+                "Almaty",
+                300
+        );
 
-    public void setName(String name) {
-        this.name = name;
-    }
+        // Creating participants
+        Participant participant1 = new Participant(
+                "Ardak", 101, "ardak@example.com"
+        );
 
-    public String getDate() {
-        return date;
-    }
+        Participant participant2 = new Participant(
+                "Alina", 102, "alina@example.com"
+        );
 
-    public void setDate(String date) {
-        this.date = date;
-    }
+        // Creating organizers
+        Organizer organizer1 = new Organizer(
+                "Alex", "AITU", "+7 XXX XXX XX 01"
+        );
 
-    public String getLocation() {
-        return location;
-    }
+        Organizer organizer2 = new Organizer(
+                "Diana", "Event Company", "+7 XXX XXX XX 02"
+        );
 
-    public void setLocation(String location) {
-        this.location = location;
-    }
+        // Displaying events
+        System.out.println("===== EVENTS =====");
+        event1.displayInfo();
+        System.out.println();
+        event2.displayInfo();
 
-    public int getCapacity() {
-        return capacity;
-    }
+        // Displaying participants
+        System.out.println("\n===== PARTICIPANTS =====");
+        participant1.displayInfo();
+        System.out.println();
+        participant2.displayInfo();
 
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-    }
+        // Displaying organizers
+        System.out.println("\n===== ORGANIZERS =====");
+        organizer1.displayInfo();
+        System.out.println();
+        organizer2.displayInfo();
 
-    public void displayInfo() {
-        System.out.println("Event: " + name);
-        System.out.println("Date: " + date);
-        System.out.println("Location: " + location);
-        System.out.println("Capacity: " + capacity);
+        // Comparing events
+        System.out.println("\n===== EVENT COMPARISON =====");
+
+        if (event1.getCapacity() > event2.getCapacity()) {
+            System.out.println(event1.getName()
+                    + " has a larger capacity.");
+        } else if (event1.getCapacity() < event2.getCapacity()) {
+            System.out.println(event2.getName()
+                    + " has a larger capacity.");
+        } else {
+            System.out.println("Both events have the same capacity.");
+        }
+
+        // Comparing participants
+        System.out.println("\n===== PARTICIPANT COMPARISON =====");
+
+        if (participant1.getId() == participant2.getId()) {
+            System.out.println("Participants have the same ID.");
+        } else {
+            System.out.println("Participants have different IDs.");
+        }
+
+        // Comparing organizers
+        System.out.println("\n===== ORGANIZER COMPARISON =====");
+
+        if (organizer1.getOrganization().equals(
+                organizer2.getOrganization())) {
+            System.out.println("Organizers represent the same organization.");
+        } else {
+            System.out.println("Organizers represent different organizations.");
+        }
+
+        // Demonstrating Event getter and setter
+        System.out.println("\n===== UPDATING EVENT =====");
+
+        System.out.println("Old capacity: " + event1.getCapacity());
+        event1.setCapacity(200);
+        System.out.println("New capacity: " + event1.getCapacity());
+
+        // Demonstrating Participant getter and setter
+        System.out.println("\n===== UPDATING PARTICIPANT =====");
+
+        System.out.println("Old email: " + participant1.getEmail());
+        participant1.setEmail("participant101@example.com");
+        System.out.println("New email: " + participant1.getEmail());
+
+        // Demonstrating Organizer getter and setter
+        System.out.println("\n===== UPDATING ORGANIZER =====");
+
+        System.out.println("Old organization: "
+                + organizer1.getOrganization());
+        organizer1.setOrganization("AITU Event Club");
+        System.out.println("New organization: "
+                + organizer1.getOrganization());
     }
 }
