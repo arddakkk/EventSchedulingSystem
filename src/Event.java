@@ -1,5 +1,6 @@
+import java.util.Objects;
 
-public class Event {
+    public class Event extends EventEntity {
     private String name;
     private String date;
     private String location;
@@ -50,4 +51,35 @@ public class Event {
         System.out.println("Location: " + location);
         System.out.println("Capacity: " + capacity);
     }
-}
+    @Override
+    public String toString() {
+        return "Event{" +
+                "name='" + name + '\'' +
+                ", date='" + date + '\'' +
+                ", location='" + location + '\'' +
+                ", capacity=" + capacity +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Event)) return false;
+
+        Event event = (Event) obj;
+
+        return capacity == event.capacity &&
+                Objects.equals(name, event.name) &&
+                Objects.equals(date, event.date) &&
+                Objects.equals(location, event.location);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, date, location, capacity);
+    }
+        @Override
+        public String getDescription() {
+            return name + " | " + date + " | " + location;
+        }
+    }
